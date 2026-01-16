@@ -10,18 +10,16 @@ export const Pagination = () => {
     const prevPageHandler = () => {
         const page = searchParams.get("page") || 1;
         if (page) {
-            console.log(page);
             let newPage = +page
             if (newPage < 2) {
                 newPage = 2
             }
-            ;
             setSearchParams({key: 'page', value: (newPage - 1).toString()})
         }
         slowScroll()
     }
     const nextPageHandler = () => {
-        const page = searchParams.get("page");
+        const page = searchParams.get("page") || 1;
         if (page && +page) {
             const newPage = +page
             setSearchParams({key: 'page', value: (newPage + 1).toString()})

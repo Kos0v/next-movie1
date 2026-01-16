@@ -12,7 +12,6 @@ export const AddSearchParams = () => {
     const searchParams = useSearchParams();
     const setSearchParams = ({key, value}: Props) => {
         const params = new URLSearchParams(searchParams.toString());
-        console.log(key);
         params.set(key, value)
         router.push(`?${params.toString()}`);
     };

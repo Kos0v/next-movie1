@@ -1,7 +1,7 @@
+"use server"
 import {IMovie} from "@/model/IMovie";
 import {PosterPreviewComponent} from "@/components/poster-preview-component/PosterPreviewComponent";
 import StarRatingComponent from "@/components/star-rating-component/StarRatingComponent";
-import {getGenres} from "@/services/server-actions/api.services";
 import {GenreBadgeComponent} from "@/components/genre-badge-component/GenreBadgeComponent";
 import {filterGenres} from "@/helper/filter-genres/useFilterGenres";
 

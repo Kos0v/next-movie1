@@ -1,8 +1,32 @@
-import {getMovie} from "@/services/client-actions/api.services";
+import {getAllMovie} from "@/services/client-actions/api.services";
 import {MovieListCardComponent} from "@/components/movie-list-card-component/MovieListCardComponent";
 
 const MovieListComponent = async () => {
-    const movies = await getMovie();
+    const movies = await getAllMovie();
+type searchParams = {}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     return (
         <>
         <div className="movie-list-box">
