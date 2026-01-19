@@ -10,10 +10,6 @@ interface GenreBadgeComponentProps {
 
 
 export const GenreBadgeComponent = ({genre, isClickAble}: GenreBadgeComponentProps) => {
-    const {setSearchParams} = AddSearchParams()
-    const searchParams = useSearchParams();
-
-
 
     if(!isClickAble){
         return (
