@@ -11,7 +11,7 @@ export default function Home({searchParams}: Props) {
     return (
         <div>
             <GenreBadgesComponent/>
-            <MovieListComponent/>
+            <MovieListComponent searchParams={searchParams}/>
             <Pagination searchParams={searchParams}/>
         </div>
     )

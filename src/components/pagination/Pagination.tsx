@@ -9,7 +9,6 @@ export const Pagination = async ({searchParams}: Props) => {
     const params = await  searchParams;
 
     const page = Number(params.page) || 1;
-    console.log(params.page);
     const prevPage = page > 1 ? page - 1 : 1;
     const nextPage = page + 1;
 
