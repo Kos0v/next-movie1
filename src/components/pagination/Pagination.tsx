@@ -1,3 +1,4 @@
+"use server"
 import Link from "next/link";
 import {SearchParams} from "next/dist/server/request/search-params";
 
