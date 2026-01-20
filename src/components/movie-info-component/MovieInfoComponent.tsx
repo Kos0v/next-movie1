@@ -1,10 +1,13 @@
 import {FC} from "react";
 import {IMovie} from "@/model/IMovie";
-import StarRatingComponent from "@/components/star-rating-component/StarRatingComponent";
-import {getGenres} from "@/services/server-actions/api.services";
 import {GenreBadgeComponent} from "@/components/genre-badge-component/GenreBadgeComponent";
 import {filterGenres} from "@/helper/filter-genres/useFilterGenres";
+import dynamic from "next/dist/shared/lib/app-dynamic";
 
+const StarRatingComponent = dynamic(
+    () => import('@/components/star-rating-component/StarRatingComponent'),
+    {ssr: false}
+);
 type Props = {
     movie: IMovie
 }
