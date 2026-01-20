@@ -1,8 +1,9 @@
 'use client'
 
-import {AddSearchParams} from "@/helper/add-search-params/addSeacrhParams";
 import {IGenre} from "@/model/IGenre";
 import {useSearchParams} from "next/navigation";
+import Link from "next/link";
+
 interface GenreBadgeComponentProps {
     genre: IGenre
     isClickAble: boolean
@@ -10,21 +11,25 @@ interface GenreBadgeComponentProps {
 
 
 export const GenreBadgeComponent = ({genre, isClickAble}: GenreBadgeComponentProps) => {
+    const searchParams = useSearchParams();
 
-    if(!isClickAble){
+
+    if (!isClickAble) {
         return (
-            <div className="genre-badge"            >
+            <div className="genre-badge">
                 {genre.name}
             </div>
         );
     }
     return (
-        <div className="genre-badge" onClick={() => setSearchParams({key: 'with_genres', value: genre.id.toString()})}
-              style={{
-                 backgroundColor: searchParams.get("with_genres") === genre.id.toString() ? "grey" : "white",
-             }}
-        >
-            {genre.name}
-        </div>
+        <Link href={{pathname: "/", query: {with_genres: genre.id}}}>
+            <div className="genre-badge"
+                 style={{
+                     backgroundColor: searchParams.get("with_genres") === genre.id.toString() ? "grey" : "white",
+                 }}
+            >
+                {genre.name}
+            </div>
+        </Link>
     );
 }

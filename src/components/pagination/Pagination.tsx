@@ -1,37 +1,37 @@
-'use client'
-import {slowScroll} from "@/helper/slow-scroll/slowScroll";
-import {useSearchParams} from "next/navigation";
-import {AddSearchParams} from "@/helper/add-search-params/addSeacrhParams";
+import Link from "next/link";
+import {SearchParams} from "next/dist/server/request/search-params";
 
+type Props = {
+    searchParams: Promise<SearchParams>;
+}
+export const Pagination = async ({searchParams}: Props) => {
+    const params = await  searchParams;
 
-export const Pagination = () => {
-    const searchParams = useSearchParams();
-    const {setSearchParams} = AddSearchParams()
-    const prevPageHandler = () => {
-        const page = searchParams.get("page") || 1;
-        if (page) {
-            let newPage = +page
-            if (newPage < 2) {
-                newPage = 2
-            }
-            setSearchParams({key: 'page', value: (newPage - 1).toString()})
-        }
-        slowScroll()
-    }
-    const nextPageHandler = () => {
-        const page = searchParams.get("page") || 1;
-        if (page && +page) {
-            const newPage = +page
-            setSearchParams({key: 'page', value: (newPage + 1).toString()})
-        }
-        slowScroll()
-    }
-    console.log(1)
+    const page = Number(params.page) || 1;
+    console.log(params.page);
+    const prevPage = page > 1 ? page - 1 : 1;
+    const nextPage = page + 1;
+
+    const prevQuery = { ...params, page: prevPage.toString() };
+    const nextQuery = { ...params, page: nextPage.toString() };
 
     return (
         <div className={"pagination"}>
-            <button onClick={prevPageHandler}>previous page</button>
-            <button onClick={nextPageHandler}>next page</button>
+            {page > 1 ? (
+                <Link href={{pathname: "/", query:prevQuery}}>
+                    <div>
+                        ← prev
+                    </div>
+                </Link>
+            ) : (
+                <div style={{opacity: 0.5}} className={"pagination"}>← prev</div>
+            )}
+
+            <Link href={{pathname: "/", query:nextQuery}}>
+                <div className={"pagination"}>next →</div>
+            </Link>
+
+
         </div>
     );
 };

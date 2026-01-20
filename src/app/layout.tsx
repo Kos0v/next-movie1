@@ -1,7 +1,9 @@
+
 import type {Metadata} from "next";
 import {Geist, Geist_Mono} from "next/font/google";
 import {HeaderComponent} from "@/components/header-component/HeaderComponent";
 import "./layout.css"
+import page from "@/app/movie/[id]/page";
 
 
 const geistSans = Geist({
